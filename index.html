@@ -12,11 +12,11 @@
 <meta property="og:url" content="https://chandramohan21.github.io/">
 <meta property="og:image" content="https://chandramohan21.github.io/images/profile.jpg">
 <meta property="og:image:alt" content="Photo of Chandramohan K">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8590C'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ECK%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="images/favicon.png">
 <script>try { var t = localStorage.getItem("ck-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+Tamil:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Tamil:wght@500;600&display=swap">
 <!--
   Academic layout written from scratch for Chandramohan K.
   Ideas combined from three public academic templates:
@@ -27,21 +27,21 @@
 -->
 <style>
 :root {
-  --bg: #FCFCFB;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #111111;
+  --ink: #1A1A1A;
   --body: #333333;
   --meta: #646464;
-  --rule: #E5E5E1;
-  --accent: #E8590C;
-  --link: #B23F06;
-  --link-hover: #7F2C03;
-  --highlight: #FFF5EA;
+  --rule: #E3E3E3;
+  --accent: #1A4D8F;
+  --link: #1A4D8F;
+  --link-hover: #0F2F59;
+  --highlight: #EEF3FA;
   --tag-bg: #F1F1EE;
   --plate: #FFFFFF;
-  --topbar: rgba(252, 252, 251, 0.88);
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --topbar: rgba(255, 255, 255, 0.88);
+  --serif: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Lato", "Helvetica Neue", Arial, sans-serif;
   --tamil: "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
   --col: 880px;
   color-scheme: light;
@@ -53,10 +53,10 @@
   --body: #D0D0D0;
   --meta: #9C9C9C;
   --rule: #2B2B2B;
-  --accent: #F0782F;
-  --link: #FF9E5E;
-  --link-hover: #FFC199;
-  --highlight: rgba(240, 120, 47, 0.10);
+  --accent: #7FA7E0;
+  --link: #8DB3EA;
+  --link-hover: #BFD5F5;
+  --highlight: rgba(127, 167, 224, 0.10);
   --tag-bg: #242424;
   --plate: #F4F4F2;
   --topbar: rgba(18, 18, 18, 0.88);
@@ -107,6 +107,8 @@ strong { color: var(--ink); font-weight: 600; }
   color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer;
 }
 .theme-btn:hover { background: var(--tag-bg); }
+/* Theme switch reveal: turn off the default cross-fade so the script's circle animation shows */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- Page ---------- */
 .page { max-width: var(--col); margin: 0 auto; padding: 0 24px 40px; }
@@ -142,12 +144,23 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
 .thumb-frame { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); background: #FFFFFF; }
 .thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .thumb.contain img { object-fit: contain; }
+.thumb-frame { position: relative; }
+.thumb-frame img.alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; background: #FFFFFF; }
+.thumb-frame img.fit { object-fit: contain; }
+.entry:hover .thumb-frame img.alt, .entry:focus-within .thumb-frame img.alt { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .thumb-frame img.alt { transition: none; } }
+
+/* "Email copied" note */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 12px); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 0.92rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 .thumb figcaption { font-size: 0.78rem; line-height: 1.4; color: var(--meta); margin-top: 6px; }
-.entry h3 { font-size: 1.08rem; font-weight: 650; line-height: 1.35; color: var(--ink); margin: 0 0 3px; }
+.entry h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.35; color: var(--ink); margin: 0 0 3px; }
 .entry .where { font-size: 0.9rem; font-style: italic; color: var(--meta); margin: 0 0 8px; }
 .entry p.desc { margin: 0 0 10px; }
-.tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { font-size: 0.78rem; line-height: 1.5; padding: 2px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--meta); }
+.tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; font-style: italic; }
+.tags li { font-size: 0.88rem; line-height: 1.5; color: var(--meta); }
+.tags li + li::before { content: "·"; margin: 0 8px; font-style: normal; }
 .entry-links { margin: 0; font-size: 0.92rem; font-weight: 600; }
 
 /* ---------- CV entries (academicpages) ---------- */
@@ -158,7 +171,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
 .logo { width: 46px; height: 46px; border-radius: 10px; background: var(--plate); border: 1px solid var(--rule); padding: 4px; }
 .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; }
-.cv-head h3 { margin: 0; font-size: 1.05rem; font-weight: 650; line-height: 1.4; color: var(--ink); }
+.cv-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: var(--ink); }
 .cv-date { font-size: 0.9rem; color: var(--meta); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cv-org { margin: 1px 0 6px; }
 .cv-detail { margin: 4px 0 0; font-size: 0.9rem; color: var(--meta); }
@@ -202,7 +215,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
 }
 
 @media print {
-  .topbar, .theme-btn, .skip { display: none !important; }
+  .topbar, .theme-btn, .skip, .toast { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .entry.highlight { background: none; }
   a { color: #000; }
@@ -216,8 +229,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
   <div class="topbar-inner">
     <a class="brand" href="#about">Chandramohan K</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
+      <a href="#research">Research &amp; Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -246,52 +258,51 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
     </div>
   </section>
 
-  <section id="research" aria-labelledby="research-h">
-    <h2 id="research-h">Research</h2>
+  <section id="interests" aria-labelledby="interests-h">
+    <h2 id="interests-h">Research Interests</h2>
     <ul class="interests" aria-label="Research interests">
       <li><strong>Time series</strong><span>Forecasting and its evaluation: when a model's reported gain over a simple baseline holds up.</span></li>
       <li><strong>Reinforcement learning</strong><span>Agents that learn from the outcomes of their decisions and adjust how they act.</span></li>
       <li><strong>Temporal representation learning for decisions</strong><span>Representations of how a system changes over time that support decisions, not just predictions.</span></li>
     </ul>
+  </section>
 
-    <article class="entry highlight">
-      <figure class="thumb contain">
-        <div class="thumb-frame"><img src="images/forecast-figure.webp" width="960" height="538" loading="lazy" decoding="async" alt="Bar chart comparing median MAE gains for Chronos-Bolt and Chronos-2 at 24-hour and 168-hour forecast horizons against weekly and validation-selected baselines."></div>
-        <figcaption>Median case-level MAE gains against weekly and validation-selected references.</figcaption>
+  <section id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research and Projects</h2>
+
+    <article class="entry">
+      <figure class="thumb">
+        <div class="thumb-frame"><img src="images/photo-power-lines.webp" title="Photo: Gomera-b, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="High-voltage power lines crossing open fields."><img class="alt fit" src="images/forecast-figure.webp" width="960" height="538" loading="lazy" decoding="async" alt="Bar chart comparing median MAE gains for Chronos-Bolt and Chronos-2 at 24-hour and 168-hour forecast horizons against weekly and validation-selected baselines."></div>
       </figure>
       <div>
         <h3>Seasonal Baseline Evaluation for Time-Series Foundation Models</h3>
         <p class="where">AI Product Development Lab, Bannari Amman Institute of Technology · 2024 – 2026</p>
-        <p class="desc">Tests how much a foundation model's reported gain depends on the seasonal baseline, with the forecasts held fixed. Zero-shot Chronos-Bolt and Chronos-2 are compared with four seasonal rules (previous day, previous week, weekday hybrid, daily-weekly blend) across 60 cases from eight hourly electricity-load series, 24 and 168 hours ahead, with paired block-bootstrap intervals. Replacing the weekly rule with the validation-selected one cuts supported week-ahead wins from 21 to 14 of 30 for Bolt and from 18 to 15 for Chronos-2. Per-series Ridge and LightGBM models beat the selected rule in only 7 of 30 day-ahead and 4 of 30 week-ahead cases.</p>
+        <p class="desc">When a forecasting model is said to beat a simple baseline, the size of that win depends on which baseline was used. This study keeps the forecasts of Chronos-Bolt and Chronos-2 fixed and compares them with four seasonal baselines on 60 cases of hourly electricity load. Choosing the baseline on validation data, instead of always using last week's values, cuts Bolt's clear week-ahead wins from 21 to 14 of 30.</p>
         <ul class="tags" aria-label="Tools"><li>Python</li><li>Chronos-Bolt</li><li>Chronos-2</li><li>LightGBM</li><li>Block bootstrap</li></ul>
-        <p class="entry-links"><a href="https://github.com/ChandraMohan21/Validate-energy-prediction" target="_blank" rel="noopener">Code ↗</a></p>
+        <p class="entry-links linkrow"><a href="https://arxiv.org/abs/2611.29653" target="_blank" rel="noopener">Paper (arXiv) ↗</a> <a href="https://github.com/ChandraMohan21/Validate-energy-prediction" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
     </article>
 
     <article class="entry">
-      <figure class="thumb contain">
-        <div class="thumb-frame"><img src="images/ecg-architecture.webp" width="960" height="458" loading="lazy" decoding="async" alt="ECG model diagram: a single heartbeat goes through 2D CNN feature extraction, positional encoding, a two-layer Transformer encoder, and a five-class prediction head."></div>
+      <figure class="thumb">
+        <div class="thumb-frame"><img src="images/photo-ecg-strip.webp" title="Photo: Ewingdo, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="A printed ECG trace on pink grid paper."><img class="alt fit" src="images/ecg-architecture.webp" width="960" height="458" loading="lazy" decoding="async" alt="ECG model diagram: a single heartbeat goes through 2D CNN feature extraction, positional encoding, a two-layer Transformer encoder, and a five-class prediction head."></div>
       </figure>
       <div>
         <h3>ECG Heartbeat Classification with CNNs and Transformers</h3>
         <p class="where">Bannari Amman Institute of Technology · 2022</p>
-        <p class="desc">A five-class classifier for single heartbeats from the MIT-BIH Arrhythmia Database. Each beat becomes a short-time Fourier spectrogram; a 2D CNN extracts local time-frequency patterns and a Transformer relates features within the beat. It reaches 99.4% test accuracy and 0.94 macro-F1, with 88% recall on the under-represented supraventricular class, and a Streamlit dashboard shows each beat's predicted class.</p>
+        <p class="desc">A few abnormal beats in a long ECG recording are easy to miss, so this model classifies one heartbeat at a time. Each beat is turned into a spectrogram and passed through a 2D CNN and a Transformer, reaching 0.94 macro-F1 across five classes of the MIT-BIH Arrhythmia Database.</p>
         <ul class="tags" aria-label="Tools"><li>PyTorch</li><li>STFT</li><li>2D CNN</li><li>Transformer</li><li>Streamlit</li></ul>
       </div>
     </article>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-h">
-    <h2 id="projects-h">Projects</h2>
 
     <article class="entry">
       <figure class="thumb">
-        <div class="thumb-frame"><img src="images/parking-stock.webp" width="960" height="540" loading="lazy" decoding="async" alt="Aerial view of a parking area with rows of occupied and empty spaces."></div>
+        <div class="thumb-frame"><img src="images/photo-parking-lot.webp" title="Photo: Gabriel Picard, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="Aerial view of an empty car park with marked bays."><img class="alt" src="images/photo-parking-counter.webp" title="Photo: Z22, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="Parking garage with ceiling occupancy sensors and a free-space counter sign."></div>
       </figure>
       <div>
         <h3>Parking Slot Occupancy Detection</h3>
         <p class="where">AI Product Development Lab, BIT · 2023</p>
-        <p class="desc">Each marked slot is cropped from the live camera frame and checked with a Haar-cascade car detector, so it is labelled occupied or free on every frame. The free slot whose centre is closest to the entrance is shown to the arriving driver, along with total and free counts.</p>
+        <p class="desc">A camera-based system that tells an arriving driver where to park. It checks every marked slot for a car on each video frame and points the driver to the free slot closest to the entrance, along with how many slots are free.</p>
         <ul class="tags" aria-label="Tools"><li>Python</li><li>OpenCV</li><li>Real-time</li></ul>
         <p class="entry-links"><a href="https://github.com/ChandraMohan21/Automated-car-parking-slot-using-opencv-and-jetson" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
@@ -299,12 +310,12 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
 
     <article class="entry">
       <figure class="thumb">
-        <div class="thumb-frame"><img src="images/traffic-stock.webp" width="960" height="540" loading="lazy" decoding="async" alt="Overhead view of a signalized road intersection."></div>
+        <div class="thumb-frame"><img src="images/photo-traffic-junction.webp" title="Photo: Ranjithsiji, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="Traffic signal at Vengalloor Junction, Thodupuzha, Kerala."><img class="alt" src="images/photo-traffic-countdown.webp" title="Photo: Benlisquare, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="Traffic lights with countdown timers in Shanghai."></div>
       </figure>
       <div>
         <h3>Adaptive Traffic Signal Timer</h3>
         <p class="where">AI Product Development Lab, BIT · 2023</p>
-        <p class="desc">Set up an open-source four-way junction simulation that times each green phase from the waiting vehicles by class: about 2 s per car, 2.5 s per bus or truck and 1 s per bike, shared across lanes and kept between 10 and 60 s. Ran a pretrained YOLOv2 detector through Darkflow on road images to locate and label cars, buses and trucks.</p>
+        <p class="desc">Traffic lights usually run on fixed timers, however long the queue. Building on an open-source simulation, this project sets each green phase from the number and type of vehicles waiting, and uses a pretrained YOLOv2 detector to find cars, buses and trucks in road images.</p>
         <ul class="tags" aria-label="Tools"><li>Python</li><li>YOLOv2 (Darkflow)</li><li>Simulation</li></ul>
         <p class="entry-links"><a href="https://github.com/ChandraMohan21/Intelligent-Traffic-Monitoring-System" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
@@ -312,12 +323,12 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
 
     <article class="entry">
       <figure class="thumb">
-        <div class="thumb-frame"><img src="images/reviews-stock.webp" width="960" height="540" loading="lazy" decoding="async" alt="Five star-shaped rating symbols on a pink and blue background."></div>
+        <div class="thumb-frame"><img src="images/photo-restaurant.webp" title="Photo: Basile Morin, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="A restaurant dining room."><img class="alt" src="images/photo-rating-terminal.webp" title="Photo: Vilja Tuohino, CC BY-SA 4.0, via Wikimedia Commons" width="960" height="540" loading="lazy" decoding="async" alt="Customer feedback terminal asking visitors to rate the service with smiley buttons."></div>
       </figure>
       <div>
         <h3>Customer Review Sentiment Service</h3>
         <p class="where">AI Product Development Lab, BIT · 2023</p>
-        <p class="desc">Labels each customer review as positive or negative. Trained on 1,000 labelled restaurant reviews: letters-only cleaning, NLTK stop-word removal and Porter stemming, a 1,500-term bag of words, and Multinomial Naive Bayes on an 80/20 split. A Flask form returns the label for any review typed in.</p>
+        <p class="desc">A small web service that reads a restaurant review and labels it positive or negative. It uses a bag-of-words model with Naive Bayes, trained on a dataset of 1,000 labelled reviews.</p>
         <ul class="tags" aria-label="Tools"><li>Python</li><li>NLP</li><li>scikit-learn</li><li>Flask</li></ul>
         <p class="entry-links"><a href="https://github.com/ChandraMohan21/Sentimental-analysis-of-restaurant-reviews" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
@@ -344,7 +355,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
       <li class="cv-item">
         <span class="logo"><img src="images/logo-avasoft.webp" width="128" height="128" alt="Avasoft logo" loading="lazy" decoding="async"></span>
         <div>
-          <div class="cv-head"><h3>Data Engineer &amp; BI Engineer</h3><span class="cv-date">May 2025 – May 2026</span></div>
+          <div class="cv-head"><h3>Data Engineer &amp; BI Engineer</h3><span class="cv-date">Apr 2025 – May 2026</span></div>
           <p class="cv-org"><a href="https://avasoft.com/" target="_blank" rel="noopener">Avasoft</a></p>
           <ul class="points">
             <li>Built Databricks medallion pipelines (PySpark, Delta Lake) handling millions of records for 4+ enterprise clients in the US and Canada.</li>
@@ -440,6 +451,7 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
     <span>© 2026 Chandramohan K · Layout inspired by <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron</a> and <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a></span>
   </footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -462,11 +474,35 @@ h1 { font-family: var(--serif); font-weight: 700; font-size: 2.55rem; line-heigh
   }
   themeBtn.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    store.set("ck-theme", next);
-    syncThemeBtn();
+    const apply = () => { root.setAttribute("data-theme", next); store.set("ck-theme", next); syncThemeBtn(); };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    // The new theme spreads out in a circle from the bottom-left corner.
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      const w = window.innerWidth, h = window.innerHeight, r = Math.hypot(w, h);
+      root.animate({ clipPath: [`circle(0px at 0px ${h}px)`, `circle(${r}px at 0px ${h}px)`] },
+                   { duration: 750, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" });
+    });
   });
   syncThemeBtn();
+
+  /* ---------- Email links copy the address ---------- */
+  const toast = $("#toast");
+  let toastTimer;
+  const showToast = (msg) => {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  };
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    const address = a.getAttribute("href").slice(7);
+    a.title = "Copy email address";
+    a.addEventListener("click", (e) => {
+      if (!navigator.clipboard || !window.isSecureContext) return;   // fall back to opening the mail app
+      e.preventDefault();
+      navigator.clipboard.writeText(address).then(() => showToast("Email copied: " + address), () => { window.location.href = a.href; });
+    });
+  });
 
   /* ---------- Highlight the section in view ---------- */
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
